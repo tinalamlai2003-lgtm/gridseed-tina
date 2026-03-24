@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GridSeed</title>
+    <!-- No external fonts: CEP panels often block or stall on Google Fonts. -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-bg" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="topbar-edge topbar-edge--tl" aria-hidden="true"></div>
+      <div class="topbar-edge topbar-edge--tr" aria-hidden="true"></div>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-mark__inner"></span>
+        </span>
+        <div>
+          <h1 class="brand-title">GridSeed <span class="build-tag">v1.8.0</span></h1>
+          <p class="brand-sub">Templates · grids · copy · learning</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab" data-tab="templates" role="tab" aria-selected="true">Templates</button>
+      <button type="button" class="tab" data-tab="sizes" role="tab" aria-selected="false">Sizes</button>
+      <button type="button" class="tab" data-tab="grids" role="tab" aria-selected="false">Grids</button>
+      <button type="button" class="tab" data-tab="words" role="tab" aria-selected="false">Words</button>
+      <button type="button" class="tab" data-tab="learn" role="tab" aria-selected="false">Learn</button>
+    </nav>
+
+    <main class="main main--scroll">
+      <section class="panel" data-panel="templates" id="panel-templates">
+        <p class="lede">
+          One-click documents: <strong>CMYK or RGB</strong>, ruler units, artboard size. <strong>Pick a paper size</strong>, then a <strong>grid or layout</strong> chip below
+          (8 grid systems; <strong>Layout L1–L6</strong> on every format below — top/bottom bands, full field, left/right thirds). Each new file gets construction on
+          <strong>GridSeed Grid</strong>. Presets with bleed get <strong>trim</strong> (orange) and <strong>safe</strong> (magenta) when defined.
+        </p>
+        <div class="paper-format-block">
+          <h2 class="section-title">Paper size + grid / layout</h2>
+          <label class="field paper-format-select">
+            <span>Format</span>
+            <select id="paperFormat" aria-label="Paper or screen format"></select>
+          </label>
+          <p class="hint paper-variant-hint">
+            Tap a chip — the preview updates. Scroll the chip list if needed.
+          </p>
+          <div class="template-preview" aria-live="polite">
+            <div class="template-preview__frame">
+              <svg
+                id="templatePreviewSvg"
+                viewBox="0 0 100 100"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Schematic preview of the selected template"
+              ></svg>
+            </div>
+            <p id="templatePreviewCaption" class="template-preview__caption"></p>
+          </div>
+          <div id="paperVariantList" class="variant-bar" role="group" aria-label="Grid and layout presets for this format"></div>
+          <div class="paper-format-actions">
+            <button type="button" class="btn primary" id="btnNewFromPaper">New document</button>
+            <button type="button" class="btn ghost" id="btnPaperBleed">Refresh trim &amp; safe guides</button>
+          </div>
+        </div>
+        <p class="panel-divider section-title">More templates</p>
+        <div id="templateList" class="stack"></div>
+      </section>
+
+      <section class="panel" data-panel="sizes" id="panel-sizes" hidden>
+        <p class="lede">Quick picks — same presets as Templates, faster taps.</p>
+        <div id="sizeQuickList" class="chip-row"></div>
+        <p class="hint">Tip: enable <strong>3 mm / 0.125 in bleed</strong> in Illustrator’s New Document when building print files; GridSeed sizes already match common specs.</p>
+      </section>
+
+      <section class="panel" data-panel="grids" id="panel-grids" hidden>
+        <div class="toolbar">
+          <label class="check">
+            <input type="checkbox" id="chkClearGuides" checked />
+            Clear guides &amp; GridSeed construction first
+          </label>
+          <button type="button" class="btn ghost small" id="btnLockGuides">Lock guides</button>
+          <span class="toolbar-hint">Illustrator also supports View → Guides → Lock Guides.</span>
+        </div>
+        <p class="lede">
+          Apply grids to the <strong>active artboard</strong>. Lines appear on layer <strong>GridSeed Grid</strong> (cyan paths). Open
+          <strong>Window → Layers</strong> if you don’t see them.
+        </p>
+        <div id="gridList" class="stack tight"></div>
+      </section>
+
+      <section class="panel" data-panel="words" id="panel-words" hidden>
+        <p class="lede">
+          Placeholder copy by category and tone. Pick <strong>how many lines</strong> (3–8), a <strong>type scale</strong>, and a <strong>font preset</strong>. On insert, frames use the
+          <strong>same width as a 12-column margin</strong> on your artboard and <strong>vertical spacing</strong> snapped to a baseline step so type lines up with common GridSeed grids. Text lands on
+          <strong>GridSeed Copy</strong>.
+        </p>
+        <div class="form-row">
+          <label class="field">
+            <span>Category</span>
+            <select id="copyCategory"></select>
+          </label>
+          <label class="field">
+            <span>Tone</span>
+            <select id="copyTone">
+              <option value="professional">Professional</option>
+              <option value="playful">Playful</option>
+              <option value="luxury">Luxury</option>
+              <option value="minimal">Minimal</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Lines</span>
+            <select id="copyLineCount" aria-label="Number of text blocks"></select>
+          </label>
+          <label class="field">
+            <span>Type scale</span>
+            <select id="copyTextSize"></select>
+          </label>
+          <label class="field">
+            <span>Font</span>
+            <select id="copyFont"></select>
+          </label>
+        </div>
+        <div class="words-actions">
+          <button type="button" class="btn primary" id="btnInsertCopy">Insert into document</button>
+          <button type="button" class="btn ghost" id="btnRegenerate">Refresh preview</button>
+        </div>
+        <pre id="copyPreview" class="copy-preview" aria-live="polite"></pre>
+      </section>
+
+      <section class="panel" data-panel="learn" id="panel-learn" hidden>
+        <p class="lede">Short explanations you can read while you work — pair with <strong>Explain</strong> on the Grids tab.</p>
+        <div id="tipList" class="stack"></div>
+      </section>
+
+      <p id="statusLine" class="status" role="status"></p>
+    </main>
+
+    <script type="text/javascript" src="js/CSInterface.js"></script>
+    <script type="text/javascript" src="js/gridseed-panel.js"></script>
+  </body>
+</html>
